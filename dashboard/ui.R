@@ -1,57 +1,77 @@
-# a user interface object
-# 
-# a server function
-# 
-# a call to the shinyApp function
-# app can be run with runApp("shiny")
-
 library(shiny)
-library(bslib)
 
-# Define UI for app that draws a histogram ----
-ui <- page_sidebar(
-  # App title ----
-  title = "Hello World!",
-  # Sidebar panel for inputs ----
-  sidebar = sidebar(
-    # Input: Slider for the number of bins ----
-    sliderInput(
-      inputId = "bins",
-      label = "Number of bins:",
-      min = 1,
-      max = 5,
-      value = 3
+ui <- fluidPage(
+  
+  titlePanel("Hospital Market Concentration Dashboard"),
+  
+  sidebarLayout(
+    
+    sidebarPanel(
+      
+      h4("Market Share Metrics"),
+      
+      checkboxGroupInput(
+        inputId = "metrics",
+        label = "Select two metrics:",
+        choices = c(
+          "Total Hospital Beds" = "hospital_beds",
+          "Staffed Beds" = "staffed_beds",
+          "Adjusted Inpatient Admissions" = "adjusted_admissions",
+          "Inpatient Days" = "inpatient_days"
+        ),
+        selected = c("hospital_beds", "admissions")
+      ),
+      
+      hr(),
+      
+      selectInput(
+        "competitor_type",
+        "Who is considered a competitor?",
+        choices = c(
+          "Hospitals" = "hospital",
+          "Health Care Systems" = "system"
+        )
+      ),
+      
+      selectInput(
+        "market_type",
+        "What is considered the market?",
+        choices = c(
+          "Hospital Referral Region" = "HRR",
+          "State" = "state"
+        )
+      ),
+      
+      sliderInput(
+        "year_range",
+        "Select Year Range:",
+        min = 1994,
+        max = 2024,
+        value = c(1994, 2024),
+        step = 1,
+        sep = ""
+      )
+    ),
+    
+    mainPanel(
+      
+      h3("Market Concentration Trends"),
+      
+      fluidRow(
+        column(
+          width = 6,
+          h4("Metric 1"),
+          plotOutput("plot1")
+        ),
+        
+        column(
+          width = 6,
+          h4("Metric 2"),
+          plotOutput("plot2")
+        )
+      )
+      
     )
-  ),
-  # Output: Histogram ----
-  plotOutput(outputId = "distPlot")
+  )
 )
-
-# Define server logic required to draw a histogram ----
-server <- function(input, output) {
-  
-  # Histogram of the Old Faithful Geyser Data ----
-  # with requested number of bins
-  # This expression that generates a histogram is wrapped in a call
-  # to renderPlot to indicate that:
-  #
-  # 1. It is "reactive" and therefore should be automatically
-  #    re-executed when inputs (input$bins) change
-  # 2. Its output type is a plot
-  output$distPlot <- renderPlot({
-    
-    x    <- faithful$waiting
-    bins <- seq(min(x), max(x), length.out = input$bins + 1)
-    
-    hist(x, breaks = bins, col = "#007bc2", border = "orange",
-         xlab = "Waiting time to next eruption (in mins)",
-         main = "Histogram of waiting times")
-    
-  })
-  
-}
-
-shinyApp(ui = ui, server = server)
-runApp("shiny", display.mode = "showcase")
-
        
