@@ -1,10 +1,8 @@
 library(shiny)
+library(dplyr)
+library(ggplot2)
 
-source("R/clean_data.R")
-source("R/calculations.R")
-source("R/visualization.R")
-
-aha_data <- readRDS("data/aha-market-1.csv")
+source("global.R")
 
 source("dashboard/ui.R")
 source("dashboard/server.R")

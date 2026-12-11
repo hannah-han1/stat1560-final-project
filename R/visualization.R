@@ -3,7 +3,8 @@ library(ggplot2)
 
 # plot percent concentrated, where input is the table from percent_by_metric()
 # and output is one panel per metric
-plot_percent_concentrated <- function(results, competitor_type, market_type) {
+plot_percent_concentrated <- function(results, 
+                                      competitor_type, market_type) {
   
   # arrange the panels in the order input by the user
   results <- results %>%
@@ -16,7 +17,7 @@ plot_percent_concentrated <- function(results, competitor_type, market_type) {
     facet_wrap(~ metric, nrow = 1) + # splits the data by the metric column,
     # using the same axes, and nrow = 1 puts the panels in the same row so they
     # appear side-by-side
-    scale_y_continuous(limits = c(1, 100),
+    scale_y_continuous(limits = c(0, 100),
                        labels = function(x) paste0(x, "%")) + # adds % to labels
     scale_x_continuous(breaks = scales::breaks_pretty()) +
     # plot and axes titles
@@ -28,7 +29,7 @@ plot_percent_concentrated <- function(results, competitor_type, market_type) {
     # making the plots prettier/more readable
     theme_minimal(base_size = 12) +
     theme(panel.spacing = unit (1, "lines"), 
-          plot.title = element_type(face = "bold"))
+          plot.title = element_text(face = "bold"))
   
   return(conc_plot)
 }

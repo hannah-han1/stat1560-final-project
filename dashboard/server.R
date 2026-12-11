@@ -17,41 +17,27 @@ server <- function(input, output, session) {
     
     req(length(input$metrics) == 2)
     
-    lapply(input$metrics, function(metric) {
-      
-      calculate_hhi(
-        data = hospital_data,
-        metric = metric,
-        competitor_type = input$competitor_type,
-        market_type = input$market_type,
-        start_year = input$year_range[1],
-        end_year = input$year_range[2]
-      )
-      
-    })
+    percent_by_metric(
+      data = cleaned_aha_data,
+      metrics = input$metrics,
+      competitor_type = input$competitor_type,
+      market_type = input$market_type,
+      start_year = input$year_range[1],
+      end_year = input$year_range[2]
+    )
     
   })
   
   # First plot
   output$plot1 <- renderPlot({
     
-    req(length(input$metrics) == 2)
+    req(nrow(results()) > 0)
     
-    plot_concentration_trend(
-      summarize_concentration(results()[[1]])
-    )
-    
-  })
-  
-  # Second plot
-  output$plot2 <- renderPlot({
-    
-    req(length(input$metrics) == 2)
-    
-    plot_concentration_trend(
-      summarize_concentration(results()[[2]])
-    )
-    
+    plot_percent_concentrated(
+      results(), 
+      input$competitor_type, 
+      # makes subtitles pretty
+      names(possible_markets)[possible_markets == input$market_type])
   })
   
 }

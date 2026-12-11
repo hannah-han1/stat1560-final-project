@@ -1,5 +1,6 @@
 library(shiny)
 
+
 ui <- fluidPage(
   
   titlePanel("Hospital Market Concentration Dashboard"),
@@ -13,12 +14,7 @@ ui <- fluidPage(
       checkboxGroupInput(
         inputId = "metrics",
         label = "Select two metrics:",
-        choices = c(
-          "Total Hospital Beds" = "hospital_beds",
-          "Staffed Beds" = "staffed_beds",
-          "Adjusted Inpatient Admissions" = "adjusted_admissions",
-          "Inpatient Days" = "inpatient_days"
-        ),
+        choices = possible_metrics,
         selected = c("hospital_beds", "admissions")
       ),
       
@@ -27,27 +23,22 @@ ui <- fluidPage(
       selectInput(
         "competitor_type",
         "Who is considered a competitor?",
-        choices = c(
-          "Hospitals" = "hospital",
-          "Health Care Systems" = "system"
-        )
-      ),
+        choices = possible_competitors
+        ),
       
       selectInput(
         "market_type",
         "What is considered the market?",
-        choices = c(
-          "Hospital Referral Region" = "HRR",
-          "State" = "state"
-        )
+        choices = possible_markets
       ),
       
       sliderInput(
         "year_range",
         "Select Year Range:",
-        min = 1994,
-        max = 2024,
-        value = c(1994, 2024),
+        min = min(cleaned_aha_data$year),
+        max = max(cleaned_aha_data$year),
+        value = c(min(cleaned_aha_data$year), 
+                  max(cleaned_aha_data$year)),
         step = 1,
         sep = ""
       )
@@ -57,20 +48,11 @@ ui <- fluidPage(
       
       h3("Market Concentration Trends"),
       
-      fluidRow(
-        column(
-          width = 6,
-          h4("Metric 1"),
-          plotOutput("plot1")
-        ),
-        
-        column(
-          width = 6,
-          h4("Metric 2"),
-          plotOutput("plot2")
-        )
-      )
-      
+      column(
+        width = 12,
+        h4("Plots"),
+        plotOutput("plot1")
+    )
     )
   )
 )
