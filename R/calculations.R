@@ -52,7 +52,7 @@ hhi_calculation <- function(data, metric, competitor_type,
     
     # calculate "size" of competitor by market and year
     group_by(year, market = .data[[market_column]], competitor) %>%
-    summarize(size = sum(.data[[metric_column]])) %>%
+    summarize(size = sum(.data[[metric_column]]), .groups = "drop last") %>%
     
     # calculate market share of each competitor
     mutate(share = size/ sum(size) * 100) %>%
@@ -81,8 +81,16 @@ percent_concentrated <- function(hhi_results) {
 
 # adding a function that runs previous functions once per metric and stacks the
 # results
+# returns a table with year, n_markets, percent_concentrated, and metric that 
+# can then be used to create side-by-side plots
 percent_by_metric <- function(data, metrics, competitor_type, market_type,
                               start_year, end_year) {
+  
+  # only keep rows valid for the chosen metrics
+  metric_cols <- unname(possible_metrics[metrics])
+  data <- data %>%
+    filter(if_all(all_of(metric_cols), ~ is.na(.x) & .x > 0))
+  
   parts <- list()
   for(m in metrics) {
     parts[[m]] <- hhi_calculation(data, m, competitor_type, market_type, 
