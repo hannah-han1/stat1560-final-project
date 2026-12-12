@@ -1,7 +1,5 @@
 ------------------------------------------------------------------------
 
-editor_options: markdown: wrap: 72 ---
-
 # Final Project
 
 ## Healthcare Market Concentration Dashboard
@@ -27,8 +25,8 @@ The Shiny dashboard allows the user to choose the market type, competitor type, 
 
 - R/
     - clean_data.R: cleans and standardizes the raw AHA data
-    - /calculations.R: HHI calculations and dashboard choices
-    - /visualization.R: plotting results for each metric side-by-side
+    - calculations.R: HHI calculations and dashboard choices
+    - visualization.R: plotting results for each metric side-by-side
 - dashboard/
     - ui.R
     - server.R
@@ -68,7 +66,6 @@ Run this code to install necessary packages:
 
 ```
 install.packages(c("dplyr", "ggplot2", "shiny"))
-)
 ```
 
 Update file path to your file name in the global file:

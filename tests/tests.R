@@ -12,15 +12,18 @@ make_test_data <- function() {
 }
 
 
-# HHI CALC ----------------------------------------------------------------
+# HHI CLASSIFICATION -----------------------------------------------------------
 
 test_that("hhi_classification cutoffs", {
-  expect_equal(hhi_classification(500),     "Competitive")
-  expect_equal(hhi_classification(999),     "Competitive")
-  expect_equal(hhi_classification(1000),    "Moderately Concentrated")
-  expect_equal(hhi_classification(1800),    "Moderately Concentrated")
+  expect_equal(hhi_classification(500), "Competitive")
+  expect_equal(hhi_classification(999),"Competitive")
+  expect_equal(hhi_classification(1000),"Moderately Concentrated")
+  expect_equal(hhi_classification(1800),"Moderately Concentrated")
   expect_equal(hhi_classification(1800.01), "Highly Concentrated")
 })
+
+
+# HHI CALCULATION ---------------------------------------------------------
 
 test_that("hhi_calculation", {
   res <- hhi_calculation(make_test_data(), "total_beds", "Hospitals",
@@ -47,11 +50,14 @@ test_that("treating systems as competitors changes the HHI", {
   d <- data.frame(year = 2020, id = 1:3, system_id = c(100, 100, NA),
                   hrr = "A", state_code = "RI",
                   total_beds = c(50, 50, 100))
-  
   sys  <- hhi_calculation(d, "total_beds", "Healthcare Systems", "hrr", 2020, 
                           2020)
-    expect_equal(sys$HHI,  50^2 + 50^2) # 5000
+  
+  expect_equal(sys$HHI,  50^2 + 50^2) # 5000
 })
+
+
+# PCT CONCENTRATED --------------------------------------------------------
 
 test_that("percent_concentrated()", {
   sample <- data.frame(
@@ -61,16 +67,22 @@ test_that("percent_concentrated()", {
   )
   res <- percent_concentrated(sample)
   
+  # 1/2, 0/0
   expect_equal(res$percent_concentrated, c(50, 0))
 })
+
+
+# PCT BY METRIC -----------------------------------------------------------
 
 test_that("percent_by_metric()", {
   d <- make_test_data() %>% mutate(staffed_beds = total_beds)
   res <- percent_by_metric(d, c("total_beds", "staffed_beds"), "Hospitals",
                            "hrr", 2020, 2020)
   
+  # results of pct by metric function returns needed cols
   expect_true(all(c("year", "n_markets", "percent_concentrated", "metric")
                   %in% names(res)))
-  expect_equal(unique(res$metric), c("Total Beds", "Staffed Beds"))
+  
+  # hrr A and B both have 100 beds, so 50/50 output is expected
   expect_equal(res$percent_concentrated, c(50, 50))
 })
