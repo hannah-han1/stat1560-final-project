@@ -2,9 +2,9 @@ library(dplyr)
 
 source("R/clean_data.R")
 
-# possible_metrics: hospital beds, staffed beds, adjusted inpatient admissions, 
-# inpatient days converting what the user sees on the dashboard to the 
-# associated columns
+# possible_metrics: total beds, staffed beds, inpatient admissions, inpatient 
+# days, adjusted inpatient admissions, adjusted inpatient days, converting what 
+# the user sees on the dashboard to the associated columns
 possible_metrics <- c("Total Beds" = "total_beds",
                       "Staffed Beds" = "staffed_beds",
                       "Inpatient Admissions" = "inpatient_admits",
