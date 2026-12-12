@@ -1,4 +1,5 @@
-library(dplyr)
+# Cleans the aha data set by renaming variables, removing unnecessary columns,
+# and converting the system ID column to character type. 
 
 #' Clean Data
 #' 

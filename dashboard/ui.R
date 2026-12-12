@@ -1,30 +1,35 @@
-library(shiny)
-
+# Sets up the UI for the dashboard by setting up the layout of the panels 
+# for input and plot display.
 
 ui <- fluidPage(
   
   titlePanel("Hospital Market Concentration Dashboard"),
   
+  # side bar to collect user input 
   sidebarLayout(
     
     sidebarPanel(
       
       h4("Market Share Metrics"),
       
+      # pick two concentration metrics
       checkboxGroupInput(
         inputId = "metrics",
-        label = "Select two metrics:",
+        label = "Select two concentration metrics:",
         choices = possible_metrics,
-        selected = c("hospital_beds", "admissions")
+        selected = c("total_beds", "inpatient_admits")
       ),
       
       hr(),
       
+      # pick one competitor type
       selectInput(
         "competitor_type",
         "Who is considered a competitor?",
         choices = possible_competitors
         ),
+      
+      # pick one market type
       
       selectInput(
         "market_type",
@@ -32,6 +37,7 @@ ui <- fluidPage(
         choices = possible_markets
       ),
       
+      # pick a year range
       sliderInput(
         "year_range",
         "Select Year Range:",
@@ -44,16 +50,19 @@ ui <- fluidPage(
       )
     ),
     
+    # Panel with plots and description
     mainPanel(
       
       h3("Market Concentration Trends"),
+
+      h4("Plots"),
+      plotOutput("plot1"),
       
-      column(
-        width = 12,
-        h4("Plots"),
-        plotOutput("plot1")
+      h4("About this plot"),
+      p("INSERT TEXT HERE")
+      
     )
     )
-  )
+  
 )
        
