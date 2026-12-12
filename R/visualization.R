@@ -1,8 +1,27 @@
 library(dplyr)
 library(ggplot2)
 
-# plot percent concentrated, where input is the table from percent_by_metric()
-# and output is one panel per metric
+#' Plot Percent of Highly Concentrated Markets Over Time
+#' 
+#' Creates side-by-side line plots using the results of the percent_by_metric()
+#' function, keeping the axes consistent so that the metric used to calculate 
+#' HHI is the only thing that differs between panels
+#' 
+#' @param results, a tibble returned by the percent_by_metric() function, with
+#' columns year, percent_concentrated, and metric
+#' @param competitor_type, the competitor type used in the HHI calculation, 
+#' displayed in the plot subtitle
+#' @param market_type, the market_type used in the HHI calculation, displayed in
+#' the plot subtitle
+#' 
+#' @return a ggplot object with one line plot per metric in a single row, side-
+#' by-side
+#' 
+#' @examples
+#' results <- percent_by_metric(cleaned_aha_data, c("staffed_beds","inpatient days"),
+#' "Healthcare Systems", "state_code", 2000, 2024)
+#' plot_percent_concentrated(results, "Healthcare Systems, "State")
+#' 
 plot_percent_concentrated <- function(results, 
                                       competitor_type, market_type) {
   
