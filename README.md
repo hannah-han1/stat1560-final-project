@@ -77,7 +77,7 @@ aha_data <- read.csv("data/aha-data-2.csv")
 To run the dashboard, open the project in RStudio and run
 
 ```         
-shiny::runApp("dashboard")
+runApp()
 ```
 
 ## Student Contributions

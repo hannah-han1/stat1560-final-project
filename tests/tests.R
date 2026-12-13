@@ -42,7 +42,6 @@ test_that("hhi_calculation", {
   
   # hhi_calculation respects the year range
   expect_true(all(res$year == 2020))
-  
 })
 
 test_that("treating systems as competitors changes the HHI", {
@@ -53,7 +52,7 @@ test_that("treating systems as competitors changes the HHI", {
   sys  <- hhi_calculation(d, "total_beds", "Healthcare Systems", "hrr", 2020, 
                           2020)
   
-  expect_equal(sys$HHI,  50^2 + 50^2) # 5000
+  expect_equal(sys$HHI,  50^2 + 50^2) # 5000 for systems
 })
 
 
