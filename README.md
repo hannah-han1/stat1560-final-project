@@ -46,7 +46,7 @@ The Shiny dashboard allows the user to choose the market type, competitor type, 
 `R/calculations.R`
 - `hhi_classification()` labels HHI values are competitive, moderately concentrated, or highly concentrated
 
--`hhi_calculation()` calculates the HHI of each market in each year for one metric, competitor types, and market type
+- `hhi_calculation()` calculates the HHI of each market in each year for one metric, competitor types, and market type
 
 - `percent_concentrated()` calculates the percent of highly concentrated markets in each year
 
