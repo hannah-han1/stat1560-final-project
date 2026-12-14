@@ -1,3 +1,13 @@
+# Handles server logic for R Shiny Dashboard
+
+#' SERVER
+#' 
+#' @description Handles input logic for selecting maximum
+#' 2 metrics and calls the functions from the visualization
+#' r script to create two plots.
+#' 
+#' @param input,output,session parameters for `{shiny}` -- do not change
+#' @import shiny
 server <- function(input, output, session) {
   
   # If more than two boxes are checked off, then update the input to be the

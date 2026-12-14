@@ -1,3 +1,6 @@
+# Initiates global libraries, variables, and functions including the cleaned
+# aha data.
+
 library(dplyr)
 library(ggplot2)
 
