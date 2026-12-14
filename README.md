@@ -2,6 +2,9 @@
 
 # Final Project
 
+## Research Question
+How Does Using Different Metrics to Measure Market Competitiveness Affect the Percentage of Highly Concentrated Healthcare Systems?
+
 ## Healthcare Market Concentration Dashboard
 
 Market competition drives how hospitals/healthcare systems, insurance companies, and suppliers compete in terms of healthcare service cost, quality, and access. Greater competition is generally associated with lower prices for patients/consumers of healthcare services.
@@ -81,3 +84,5 @@ runApp()
 ```
 
 ## Student Contributions
+
+Hannah: 
