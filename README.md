@@ -89,7 +89,7 @@ calculations and plots
 
 To run the dashboard, open the project in RStudio and run
 
-shiny::runApp("dashboard")
+shiny::runApp()
 
 
 
