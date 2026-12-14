@@ -3,6 +3,7 @@
 # Final Project
 
 ## Research Question
+
 How Does Using Different Metrics to Measure Market Competitiveness Affect the Percentage of Highly Concentrated Healthcare Systems?
 
 ## Healthcare Market Concentration Dashboard
@@ -26,28 +27,26 @@ The Shiny dashboard allows the user to choose the market type, competitor type, 
 
 ## Repository Structure
 
-- R/
-    - clean_data.R: cleans and standardizes the raw AHA data
-    - calculations.R: HHI calculations and dashboard choices
-    - visualization.R: plotting results for each metric side-by-side
-- dashboard/
-    - ui.R
-    - server.R
-- data/: 
-    - raw AHA data file
-- tests/
-    - tests.R : tests for the functions
-- global.R : contains global libraries and 
-- app.R : runs the dashboard
-- .gitignore
+- `R/`
+  - `clean_data.R`: cleans and standardizes the raw AHA data
+  - `calculations.R`: HHI calculations and dashboard choices
+  - `visualization.R`: plotting results for each metric side-by-side
+- `dashboard/`
+  - `ui.R`
+  - `server.R`
+- `data/:`
+  - raw AHA data file
+- `tests/`
+  - `tests.R` : tests for the functions
+- `global.R` : contains global libraries and
+- `app.R` : runs the dashboard
+- `.gitignore`
 
 ## Functions
 
-`R/clean_data.R`
-- `clean_data()` renames the raw AHA columns to standard names, drops unused columns, removes rows missing an ID or year, sorts by year, and converts system_id to character
+`R/clean_data.R` - `clean_data()` renames the raw AHA columns to standard names, drops unused columns, removes rows missing an ID or year, sorts by year, and converts system_id to character
 
-`R/calculations.R`
-- `hhi_classification()` labels HHI values are competitive, moderately concentrated, or highly concentrated
+`R/calculations.R` - `hhi_classification()` labels HHI values are competitive, moderately concentrated, or highly concentrated
 
 - `hhi_calculation()` calculates the HHI of each market in each year for one metric, competitor types, and market type
 
@@ -55,19 +54,17 @@ The Shiny dashboard allows the user to choose the market type, competitor type, 
 
 - `percent_by_metric()` runs hhi_calculation() and percent_concentrated() once per metric and stacks the results into one summary table that can be used to create plots for the dashboard
 
-`R/visualization.R`
-- `plot_percent_concentrated()` plots the output of percent_by_metric() as one plot per metric, side by side, with the same axes
+`R/visualization.R` - `plot_percent_concentrated()` plots the output of percent_by_metric() as one plot per metric, side by side, with the same axes
 
-`dashboard/server.R`
-- `server()` is the Shiny server function which connects the inputs to the calculations and plots
+`dashboard/server.R` - `server()` is the Shiny server function which connects the inputs to the calculations and plots
 
 ## Set up your environment
 
 Minimum R version = 4.6.1
 
-Run this code to install necessary packages: 
+Run this code to install necessary packages:
 
-```
+```         
 install.packages(c("dplyr", "ggplot2", "shiny"))
 ```
 
@@ -85,4 +82,24 @@ runApp()
 
 ## Student Contributions
 
-Hannah: 
+### Together
+
+- Thought of the idea for the project, how we should organize our files, and what functions we would need.
+
+- Iteratively reviewed the dashboard and tinkered with the inputs to confirm that all the different pieces were working together
+
+### Hannah
+
+- `tests.R`, `app.R`, `ui.R`,and `server.R`
+
+- Created the functions needed to launch the dashboard
+
+- Combined the functions that Ishita created with the dashboard scripts
+
+- Wrote tests to ensure that the calculations were done correctly
+
+### Ishita
+
+- `calculations.R`, `clean_data.R`, `visualization.R`, and `README.md`
+
+- Created the functions to calculate the HHIs and clean the data
