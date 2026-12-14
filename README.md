@@ -62,11 +62,11 @@ system_id to character
 
 R/calculations.R
 
-- hhi_classification() labels HHI values are competitive, moderately
+- hhi_classification() labels HHI values as competitive, moderately
 concentrated, or highly concentrated
 
 - hhi_calculation() calculates the HHI of each market in each year for one
-metric, competitor types, and market type
+metric, competitor type, and market type
 
 - percent_concentrated() calculates the percent of highly concentrated markets
 in each year
